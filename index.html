@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Migración — Legado → Cirrus · Nubox</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --azul-nubox: #1F2A44;
+    --azul-tech: #448AFF;
+    --naranja: #FF735C;
+    --celeste: #E4F0FC;
+    --bg: #F5F7FB;
+    --surface: #FFFFFF;
+    --surface2: #EEF2F8;
+    --border: #DDE3ED;
+    --border2: #BFC8D6;
+    --text: #1F2A44;
+    --text2: #4A5568;
+    --text3: #8896A8;
+    --accent: #448AFF;
+    --accent-bg: #E4F0FC;
+    --accent-text: #1F4A99;
+    --teal: #0B7B6B;
+    --teal-bg: #E3F5F1;
+    --teal-text: #085549;
+    --amber: #B26600;
+    --amber-bg: #FEF3DC;
+    --amber-text: #7A4400;
+    --coral: #FF735C;
+    --coral-bg: #FFE6E0;
+    --coral-text: #B23A24;
+    --green: #2D7A1A;
+    --green-bg: #E8F5E3;
+    --green-text: #1D5711;
+    --purple: #5C3FB5;
+    --purple-bg: #EEEBFC;
+    --purple-text: #3D2A85;
+    --co-color: #00A800;
+    --co-dark: #007800;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 1px 3px rgba(31,42,68,.06), 0 1px 2px rgba(31,42,68,.04);
+    --shadow-md: 0 4px 12px rgba(31,42,68,.08), 0 2px 4px rgba(31,42,68,.04);
+  }
+
+  html { font-size: 15px; }
+  body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; font-weight: 400; }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--azul-nubox);
+    padding: 1.25rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  .logo-wrap {
+    width: 48px; height: 48px; border-radius: 10px;
+    background: linear-gradient(135deg, #00A800 0%, #007800 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,168,0,.35);
+  }
+  .logo-svg { width: 30px; height: 30px; }
+  .header-text { display: flex; flex-direction: column; gap: 2px; }
+  .header-tag { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--co-color); }
+  .header-title { font-size: 19px; font-weight: 600; color: #fff; letter-spacing: -.01em; }
+  .header-right { text-align: right; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+  .header-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 20px; padding: 3px 12px; font-size: 11px; color: #B7C2D6; }
+  .header-badge.red { background: rgba(255,80,80,.15); border-color: rgba(255,80,80,.3); color: #ff9999; }
+  .header-sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #B7C2D6; line-height: 1.6; }
+
+  /* ── TIMELINE BANNER ── */
+  .timeline-banner {
+    background: #2a1a00;
+    border-bottom: 2px solid var(--amber);
+    padding: .65rem 2.5rem;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: #f0c060;
+    flex-wrap: wrap;
+  }
+  .tl-label { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--amber); margin-right: 4px; }
+  .tl-item { display: flex; align-items: center; gap: 6px; }
+  .tl-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .tl-dot.green { background: #00cc00; }
+  .tl-dot.amber { background: #ffaa00; }
+  .tl-dot.red   { background: #ff4444; }
+  .tl-sep { color: #5a4020; margin: 0 6px; }
+
+  /* ── NAV ── */
+  .container { max-width: 980px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  .nav {
+    display: flex; gap: 4px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 5px; margin-bottom: 1.75rem; overflow-x: auto;
+    box-shadow: var(--shadow);
+  }
+  .nav-btn {
+    flex: 1; min-width: fit-content; padding: 7px 14px;
+    border-radius: var(--radius-sm); border: none; background: transparent;
+    color: var(--text2); cursor: pointer; font-size: 13px; font-weight: 500;
+    font-family: 'Poppins', sans-serif; white-space: nowrap; transition: all .15s;
+  }
+  .nav-btn:hover { background: var(--surface2); color: var(--text); }
+  .nav-btn.active { background: var(--azul-nubox); color: #fff; box-shadow: var(--shadow); }
+
+  /* ── SECTIONS ── */
+  .section { display: none; animation: fadeIn .2s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .sec-title { font-size: 18px; font-weight: 600; color: var(--text); letter-spacing: -.01em; margin-bottom: 4px; }
+  .sec-sub { font-size: 13px; color: var(--text2); margin-bottom: 1.25rem; line-height: 1.5; }
+
+  /* ── CARDS ── */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .card-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .card-sub { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* ── BADGES ── */
+  .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px; margin-right: 4px; margin-bottom: 4px; letter-spacing: .01em; }
+  .b-blue  { background: var(--accent-bg);  color: var(--accent-text); }
+  .b-teal  { background: var(--teal-bg);    color: var(--teal-text); }
+  .b-amber { background: var(--amber-bg);   color: var(--amber-text); }
+  .b-coral { background: var(--coral-bg);   color: var(--coral-text); }
+  .b-green { background: var(--green-bg);   color: var(--green-text); }
+  .b-purple{ background: var(--purple-bg);  color: var(--purple-text); }
+  .b-gray  { background: var(--surface2);   color: var(--text2); }
+  .b-co    { background: #E6F9E6; color: #005A00; }
+
+  /* ── DRIVER GRID ── */
+  .driver-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 1.25rem; }
+  @media (max-width:600px) { .driver-grid { grid-template-columns: 1fr 1fr; } }
+  .driver-card {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: .9rem; cursor: pointer;
+    transition: all .15s; box-shadow: var(--shadow);
+  }
+  .driver-card:hover { border-color: var(--co-color); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+  .driver-card.selected { border-color: var(--co-color); background: #F0FBF0; }
+  .driver-icon { font-size: 20px; margin-bottom: 6px; }
+  .driver-label { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .driver-sub { font-size: 11px; color: var(--text2); line-height: 1.4; }
+
+  /* ── ARG BLOCKS ── */
+  .arg-block { border-left: 3px solid var(--co-color); padding: .8rem 1rem; background: #F0FBF0; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 8px; }
+  .arg-block.accent { border-color: var(--accent);  background: var(--accent-bg); }
+  .arg-block.teal   { border-color: var(--teal);    background: var(--teal-bg); }
+  .arg-block.amber  { border-color: var(--amber);   background: var(--amber-bg); }
+  .arg-block.coral  { border-color: var(--coral);   background: var(--coral-bg); }
+  .arg-block.green  { border-color: var(--green);   background: var(--green-bg); }
+  .arg-block.purple { border-color: var(--purple);  background: var(--purple-bg); }
+  .arg-label { font-size: 10px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 4px; }
+  .arg-text { font-size: 13px; color: var(--text); line-height: 1.65; }
+
+  /* ── OBJECIONES ── */
+  .obj-item { margin-bottom: 8px; }
+  .obj-q { font-size: 13px; font-weight: 500; color: var(--text); padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; transition: all .15s; box-shadow: var(--shadow); }
+  .obj-q:hover { border-color: var(--border2); background: var(--surface2); }
+  .obj-q.open { border-color: var(--co-color); background: #F0FBF0; border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+  .obj-chev { font-size: 11px; color: var(--text3); transition: transform .2s; flex-shrink: 0; }
+  .obj-q.open .obj-chev { transform: rotate(90deg); color: var(--co-dark); }
+  .obj-a { font-size: 13px; color: var(--text2); line-height: 1.7; padding: .85rem 1rem .85rem 1.1rem; background: var(--surface); border: 1px solid var(--co-color); border-top: none; border-radius: 0 0 var(--radius-sm) var(--radius-sm); display: none; }
+  .obj-a.open { display: block; }
+
+  /* ── HIGHLIGHT ── */
+  .highlight { background: var(--azul-nubox); color: #fff; border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1.25rem 0; font-size: 13px; line-height: 1.65; }
+  .highlight strong { color: #fff; font-weight: 600; }
+
+  /* ── TWO COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width:580px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── MENSAJES ── */
+  .msg-tabs { display: flex; gap: 6px; margin-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .msg-tab { padding: 8px 18px; border: none; background: transparent; color: var(--text2); cursor: pointer; font-size: 13px; font-weight: 500; font-family: 'Poppins', sans-serif; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all .15s; }
+  .msg-tab:hover { color: var(--text); }
+  .msg-tab.active { color: var(--co-dark); border-bottom-color: var(--co-color); }
+  .msg-selector { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1rem; }
+  .msg-pill { padding: 5px 13px; border-radius: 20px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text2); cursor: pointer; font-size: 12px; font-weight: 500; font-family: 'Poppins', sans-serif; transition: all .15s; box-shadow: var(--shadow); }
+  .msg-pill:hover { border-color: var(--border2); color: var(--text); }
+  .msg-pill.active { border-color: var(--co-color); background: #E6F9E6; color: var(--co-dark); }
+  .msg-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; box-shadow: var(--shadow); display: none; }
+  .msg-box.active { display: block; }
+  .msg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: .75rem; }
+  .msg-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .copy-btn { padding: 5px 12px; background: var(--co-color); color: #fff; border: none; border-radius: var(--radius-sm); font-size: 12px; font-weight: 500; cursor: pointer; font-family: 'Poppins', sans-serif; transition: background .15s; display: flex; align-items: center; gap: 5px; }
+  .copy-btn:hover { background: var(--co-dark); }
+  .copy-btn.copied { background: var(--teal); }
+  .msg-content { font-size: 13px; color: var(--text2); line-height: 1.75; white-space: pre-wrap; font-family: 'JetBrains Mono', monospace; background: var(--surface2); border-radius: var(--radius-sm); padding: .85rem 1rem; border: 1px solid var(--border); }
+
+  /* ── MISC ── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--text3); margin-bottom: 8px; margin-top: 1.25rem; }
+  .detail-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-top: 4px; box-shadow: var(--shadow-md); display: none; animation: fadeIn .2s ease; }
+  .detail-panel.visible { display: block; }
+  .detail-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; letter-spacing: -.01em; }
+  .detail-pain { font-size: 13px; color: var(--text2); line-height: 1.65; margin: 10px 0; }
+
+  /* ── COMPARISON TABLE ── */
+  .comp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .comp-table th { background: var(--azul-nubox); color: #fff; padding: .6rem .9rem; font-weight: 600; text-align: left; }
+  .comp-table th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+  .comp-table th:last-child { border-radius: 0 var(--radius-sm) 0 0; }
+  .comp-table td { padding: .55rem .9rem; border-bottom: 1px solid var(--border); color: var(--text2); vertical-align: top; line-height: 1.5; }
+  .comp-table tr:nth-child(even) td { background: var(--surface2); }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .td-legado { color: var(--coral); font-weight: 500; }
+  .td-cirrus { color: var(--co-dark); font-weight: 500; }
+
+  /* ── MIGRATE CARDS ── */
+  .mig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.25rem; }
+  @media (max-width:580px) { .mig-grid { grid-template-columns: 1fr; } }
+  .mig-card { border-radius: var(--radius); padding: 1rem 1.1rem; }
+  .mig-card.yes { background: var(--green-bg); border: 1px solid #b2d9a5; }
+  .mig-card.no  { background: var(--coral-bg); border: 1px solid #f0b8a8; }
+  .mig-card-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 8px; }
+  .mig-card.yes .mig-card-title { color: var(--green-text); }
+  .mig-card.no  .mig-card-title { color: var(--coral-text); }
+  .mig-list { list-style: none; }
+  .mig-list li { font-size: 12.5px; color: var(--text2); padding: 3px 0; line-height: 1.5; }
+  .mig-list li::before { margin-right: 6px; }
+  .mig-card.yes .mig-list li::before { content: "✓"; color: var(--green); font-weight: 700; }
+  .mig-card.no  .mig-list li::before { content: "✗"; color: var(--coral); font-weight: 700; }
+
+  /* ── INFO BOXES ── */
+  .info-box { background: var(--amber-bg); border: 1px solid #e8c87a; border-left: 3px solid var(--amber); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: .75rem 1rem; margin-bottom: 10px; }
+  .info-box .info-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--amber-text); margin-bottom: 3px; }
+  .info-box .info-text { font-size: 13px; color: var(--text); line-height: 1.6; }
+  .info-box.blue { background: var(--accent-bg); border-color: var(--accent); border-left-color: var(--accent); }
+  .info-box.blue .info-label { color: var(--accent-text); }
+  .info-box.green { background: var(--green-bg); border-color: #b2d9a5; border-left-color: var(--green); }
+  .info-box.green .info-label { color: var(--green-text); }
+  .info-box.coral { background: var(--coral-bg); border-color: #f0b8a8; border-left-color: var(--coral); }
+  .info-box.coral .info-label { color: var(--coral-text); }
+
+  /* ── TIMELINE FECHAS ── */
+  .fechas-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 1.25rem; }
+  @media (max-width:600px) { .fechas-grid { grid-template-columns: 1fr; } }
+  .fecha-card { border-radius: var(--radius); padding: 1rem 1.1rem; border: 1.5px solid; }
+  .fecha-card.fase1 { background: #E8F5E3; border-color: #b2d9a5; }
+  .fecha-card.fase2 { background: var(--amber-bg); border-color: #e8c87a; }
+  .fecha-card.fase3 { background: var(--coral-bg); border-color: #f0b8a8; }
+  .fecha-card-periodo { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .fecha-card.fase1 .fecha-card-periodo { color: var(--green-text); }
+  .fecha-card.fase2 .fecha-card-periodo { color: var(--amber-text); }
+  .fecha-card.fase3 .fecha-card-periodo { color: var(--coral-text); }
+  .fecha-card-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .fecha-card-desc { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+  /* ── FAQ SECTION ── */
+  .faq-item { margin-bottom: 8px; }
+  .faq-q { font-size: 13px; font-weight: 600; color: var(--text); padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; transition: all .15s; box-shadow: var(--shadow); line-height: 1.5; }
+  .faq-q:hover { border-color: var(--border2); background: var(--surface2); }
+  .faq-q.open { border-color: var(--accent); background: var(--accent-bg); border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+  .faq-chev { font-size: 11px; color: var(--text3); transition: transform .2s; flex-shrink: 0; margin-top: 2px; }
+  .faq-q.open .faq-chev { transform: rotate(90deg); color: var(--accent); }
+  .faq-a { font-size: 13px; color: var(--text2); line-height: 1.7; padding: .85rem 1rem .85rem 1.1rem; background: var(--surface); border: 1px solid var(--accent); border-top: none; border-radius: 0 0 var(--radius-sm) var(--radius-sm); display: none; }
+  .faq-a.open { display: block; }
+  .faq-a strong { color: var(--text); }
+  .faq-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 1px 7px; border-radius: 10px; margin-right: 6px; flex-shrink: 0; margin-top: 2px; }
+  .faq-tag.cliente { background: var(--accent-bg); color: var(--accent-text); }
+  .faq-tag.tecnico { background: var(--purple-bg); color: var(--purple-text); }
+  .faq-tag.comercial { background: var(--teal-bg); color: var(--teal-text); }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════ HEADER ══════════════════════════════════════ -->
+<div class="header">
+  <div class="header-left">
+    <div class="logo-wrap" style="background:none;box-shadow:none;padding:0;overflow:hidden;">
+      <img src="data:image/jpeg;base64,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" alt="Contabilidad CO Nubox" style="width:48px;height:48px;border-radius:10px;object-fit:contain;display:block;" />
+    </div>
+    <div class="header-text">
+      <span class="header-tag">Nubox · Contabilidad</span>
+      <span class="header-title">Guía de Migración — Legado → Cirrus</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="header-badge red">⚠ Legado se da de baja el 31 dic 2027</div>
+    <div class="header-badge">Torpedo Ejecutivo · Enero 2026</div>
+    <div class="header-sub">Uso interno del equipo comercial</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ TIMELINE BANNER ══════════════════════════════════════ -->
+<div class="timeline-banner">
+  <span class="tl-label">Fechas clave</span>
+  <span class="tl-item"><span class="tl-dot green"></span>Ene 2026–Jun 2027: Operación normal + soporte + DDJJ</span>
+  <span class="tl-sep">›</span>
+  <span class="tl-item"><span class="tl-dot amber"></span>Jul–Dic 2027: Solo lectura — sin carga ni DDJJ</span>
+  <span class="tl-sep">›</span>
+  <span class="tl-item"><span class="tl-dot red"></span>1 Ene 2028: Apagado definitivo sin acceso</span>
+</div>
+
+<!-- ══════════════════════════════════════ BODY ══════════════════════════════════════ -->
+<div class="container">
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="showSection('razones', this)">¿Por qué migrar?</button>
+    <button class="nav-btn" onclick="showSection('quemigra', this)">Qué se migra</button>
+    <button class="nav-btn" onclick="showSection('diferencias', this)">Legado vs Cirrus</button>
+    <button class="nav-btn" onclick="showSection('objeciones', this)">Objeciones</button>
+    <button class="nav-btn" onclick="showSection('faq', this)">Preguntas frecuentes</button>
+    <button class="nav-btn" onclick="showSection('mensajes', this)">Mensajes y scripts</button>
+  </div>
+
+  <!-- ══════════════ 1 · POR QUÉ MIGRAR ══════════════ -->
+  <div id="razones" class="section active">
+    <p class="sec-title">¿Por qué SÍ deben migrar ahora?</p>
+    <p class="sec-sub">4 razones clave para activar la conversación de migración. Haz clic en cada tarjeta para ver el argumento y la táctica de cierre.</p>
+
+    <div class="driver-grid" style="grid-template-columns: repeat(2,1fr)">
+      <div class="driver-card" onclick="showDriver('obsoleto', this)">
+        <div class="driver-icon">🖥️</div>
+        <div class="driver-label">Sistema detenido en el tiempo</div>
+        <div class="driver-sub">Legado no recibe mejoras hace más de 5 años — el cliente se queda atrás sin saberlo</div>
+      </div>
+      <div class="driver-card" onclick="showDriver('cargamanual', this)">
+        <div class="driver-icon">⌨️</div>
+        <div class="driver-label">Carga manual y digitación excesiva</div>
+        <div class="driver-sub">Sin automatización contable, los contadores pierden horas en tareas que Cirrus hace solo</div>
+      </div>
+      <div class="driver-card" onclick="showDriver('fechalimite', this)">
+        <div class="driver-icon">⏳</div>
+        <div class="driver-label">Fecha límite ya comunicada</div>
+        <div class="driver-sub">El cliente ya recibió el correo oficial: Legado se apaga el 31 dic 2027 — migrar hoy es la opción tranquila</div>
+      </div>
+      <div class="driver-card" onclick="showDriver('renta', this)">
+        <div class="driver-icon">🚫</div>
+        <div class="driver-label">Funciones que Legado no tiene</div>
+        <div class="driver-sub">DDJJ nuevas, libros Pro-Pyme, conciliación automática — solo disponibles en Cirrus, hoy y para siempre</div>
+      </div>
+    </div>
+
+    <div id="panel-obsoleto" class="detail-panel">
+      <div class="detail-title">🖥️ Sistema detenido en el tiempo</div>
+      <div class="tag-row">
+        <span class="badge b-coral">Dolor crónico</span>
+        <span class="badge b-amber">Contadores con +5 años en Legado</span>
+        <span class="badge b-gray">Zona de confort peligrosa</span>
+      </div>
+      <div class="detail-pain">El cliente lleva años usando Legado y asume que funciona. Lo que no sabe es que el producto está congelado: sin nuevas funcionalidades, sin automatizaciones, y con fecha de apagado ya comunicada oficialmente.</div>
+      <div class="arg-block">
+        <div class="arg-label">Argumento que funciona</div>
+        <div class="arg-text">"Lo que sí es importante que sepas es que Legado no va a recibir nuevas funcionalidades. Todo lo nuevo — las integraciones, las automatizaciones, las mejoras — va a estar solo en Cirrus. Y ya tienes una fecha oficial: el sistema se apaga el 31 de diciembre de 2027."</div>
+      </div>
+      <div class="arg-block teal">
+        <div class="arg-label">Táctica de cierre</div>
+        <div class="arg-text">Mencionar funcionalidades concretas que Legado no tiene y Cirrus sí: integración directa con SII, libros navegables, más DDJJ. Hacer tangible lo que se están perdiendo hoy y lo que perderán definitivamente en 2028.</div>
+      </div>
+    </div>
+
+    <div id="panel-cargamanual" class="detail-panel">
+      <div class="detail-title">⌨️ Carga manual y digitación excesiva</div>
+      <div class="tag-row">
+        <span class="badge b-blue">Top driver productividad</span>
+        <span class="badge b-amber">Estudios / oficinas contables</span>
+      </div>
+      <div class="detail-pain">El contador ingresa cada DTE manualmente, carga archivos de remuneraciones, y genera libros uno a uno. El tiempo perdido en digitación es el principal dolor de Legado.</div>
+      <div class="arg-block">
+        <div class="arg-label">Argumento que funciona</div>
+        <div class="arg-text">"En Cirrus tu contabilidad se genera directamente desde el SII y desde FA — ventas, compras y honorarios entran solos, sin que tengas que tocarlos. Lo que hacías en 2 horas lo haces en 15 minutos."</div>
+      </div>
+      <div class="arg-block teal">
+        <div class="arg-label">Táctica de cierre</div>
+        <div class="arg-text">Preguntar cuántos DTEs procesa por mes y cuánto tiempo le toma. Hacer el cálculo de horas/mes ahorradas en voz alta. El número concreto convierte el dolor abstracto en algo real.</div>
+      </div>
+    </div>
+
+    <div id="panel-fechalimite" class="detail-panel">
+      <div class="detail-title">⏳ Fecha límite ya comunicada</div>
+      <div class="tag-row">
+        <span class="badge b-coral">Urgencia real — no inventada</span>
+        <span class="badge b-amber">El cliente ya recibió el correo</span>
+      </div>
+      <div class="detail-pain">Nubox envió comunicación oficial a todos los clientes de Legado con el cronograma de apagado. El cliente ya sabe que el sistema tiene fecha de muerte — pero quizás no está actuando todavía.</div>
+      <div class="arg-block">
+        <div class="arg-label">Argumento que funciona</div>
+        <div class="arg-text">"Como ya te llegó la comunicación oficial, sabes que Legado tiene tres fases: hasta junio 2027 funciona normal, desde julio 2027 entra en modo solo lectura y no puedes cargar nada, y desde enero 2028 se apaga definitivamente. La pregunta es: ¿migras cuando tú eliges o cuando te obligan?"</div>
+      </div>
+      <div class="arg-block amber">
+        <div class="arg-label">Por qué migrar ahora y no en 2027</div>
+        <div class="arg-text">Migrar ahora significa: tú eliges la fecha, hay tiempo de adaptación con calma, tienes acceso a Legado en paralelo por hasta 6 meses, y empiezas a aprovechar las funcionalidades de Cirrus desde hoy. Esperar hasta julio 2027 significa migrar bajo presión, sin tiempo de adaptación, cuando Legado ya no permite ingresar información.</div>
+      </div>
+      <div class="arg-block teal">
+        <div class="arg-label">Propuesta comercial preferente</div>
+        <div class="arg-text">Recordar que el correo menciona condiciones comerciales exclusivas con descuentos especiales para clientes actuales de Legado, ajustados a su configuración de usuarios y sujetos contables activos. Esta oferta es parte de la transición planificada.</div>
+      </div>
+    </div>
+
+    <div id="panel-renta" class="detail-panel">
+      <div class="detail-title">🚫 Funciones que Legado no tiene</div>
+      <div class="tag-row">
+        <span class="badge b-co">Brecha permanente</span>
+        <span class="badge b-blue">Contadores / Pro-Pyme</span>
+        <span class="badge b-gray">Estudios contables</span>
+      </div>
+      <div class="detail-pain">Legado no tiene libros de contabilidad simplificada para régimen Pro-Pyme Transparente, no tiene las nuevas DDJJ, y no tendrá nada de lo que venga después. El roadmap completo de Nubox está en Cirrus — Legado no recibirá ninguna mejora nueva.</div>
+      <div class="arg-block">
+        <div class="arg-label">Argumento que funciona</div>
+        <div class="arg-text">"Si tienes clientes en régimen Pro-Pyme Transparente, Legado no te da los libros que necesitas: ni el Libro de Caja ni el Libro de Ingresos/Egresos. Tampoco tiene las DDJJ nuevas — 1835, 1837, 1847, 1879 y 1926. Eso solo está en Cirrus, y Legado no lo va a tener nunca."</div>
+      </div>
+      <div class="arg-block teal">
+        <div class="arg-label">Refuerzo — mirada hacia adelante</div>
+        <div class="arg-text">Cirrus también tendrá la Conciliación Bancaria como Motor Contable (disponible desde feb'26, con pago adicional): genera contabilidad directamente desde la cartola. Cada nueva mejora, cada nueva funcionalidad, solo llega a Cirrus. Permanecer en Legado es quedarse fuera del roadmap de forma definitiva.</div>
+      </div>
+      <div class="arg-block amber">
+        <div class="arg-label">Perfil clave donde este argumento impacta más</div>
+        <div class="arg-text">
+          <strong>Estudio contable con clientes Pro-Pyme:</strong> sin los libros simplificados, el contador no puede cumplir la normativa.<br>
+          <strong>Empresa con muchos honorarios:</strong> sin carga masiva de Honorarios en Legado, el proceso es completamente manual.<br>
+          <strong>Cualquier cliente:</strong> cada DDJJ nueva que el SII exija va a estar en Cirrus y no en Legado.
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <strong>Contexto clave:</strong> El cliente ya recibió comunicación oficial de Nubox con las fechas de apagado. La conversación de migración no es una venta fría — es acompañar una transición que ya está en marcha. El ejecutivo es el que hace que esa transición sea ordenada y con las mejores condiciones comerciales.
+    </div>
+  </div>
+
+  <!-- ══════════════ 2 · QUÉ SE MIGRA ══════════════ -->
+  <div id="quemigra" class="section">
+    <p class="sec-title">¿Qué información viaja y qué no?</p>
+    <p class="sec-sub">Ser transparente aquí genera confianza. El cliente necesita saber exactamente con qué cuenta desde el primer día en Cirrus.</p>
+
+    <div class="mig-grid">
+      <div class="mig-card yes">
+        <div class="mig-card-title">✅ Sí se migra automáticamente</div>
+        <ul class="mig-list">
+          <li>Plan de cuentas</li>
+          <li>Sujetos contables</li>
+          <li>Clientes y proveedores</li>
+          <li>Centros de costos y sucursales</li>
+          <li>Configuración contable e impuestos</li>
+          <li><strong>Historial de asientos contables (desde 2020)</strong></li>
+          <li>Comprobantes con cuentas auxiliares (con todo el detalle)</li>
+          <li>Usuarios adicionales contratados (pasan a Cirrus a costo $0 en Legado)</li>
+        </ul>
+      </div>
+      <div class="mig-card no">
+        <div class="mig-card-title">❌ No se migra — pero tiene solución</div>
+        <ul class="mig-list">
+          <li>Historial de documentos tributarios (DTEs)</li>
+          <li>Historial de conciliaciones bancarias</li>
+          <li>Registros de pagos y recaudaciones</li>
+          <li>Asientos contables anteriores a 2020 (se puede pedir respaldo de forma excepcional)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-box green">
+      <div class="info-label">💡 Punto clave — tranquiliza al cliente</div>
+      <div class="info-text">Aunque los DTEs históricos no se migran como documentos, su <strong>impacto contable sí viaja completo</strong>. Los DTEs y pagos históricos quedan representados en Cirrus como <strong>comprobantes contables (asientos)</strong>, asegurando que los saldos y libros sean consistentes desde el día uno.</div>
+    </div>
+
+    <div class="info-box blue">
+      <div class="info-label">📋 Cómo ver compras/ventas históricas en Cirrus</div>
+      <div class="info-text"><strong>Opción 1 — Integraciones FA/SII:</strong> Trae los movimientos para consulta. ⚠ Estos documentos <strong>NO deben centralizarse</strong> — ya están como asientos y centralizarlos crearía duplicidad y descuadraría la contabilidad.<br><br><strong>Opción 2 — Cargas masivas:</strong> Adaptar documentos de Legado y subirlos solo con fines de respaldo.<br><br><strong>Opción 3 — Consultar en Legado:</strong> Acceso en modo consulta disponible hasta 6 meses desde la contratación de Cirrus.</div>
+    </div>
+
+    <div class="info-box">
+      <div class="info-label">⚙️ ¿Quién y cuándo se hace la migración?</div>
+      <div class="info-text"><strong>Nubox realiza la migración automáticamente</strong> al crear el producto de Contabilidad Cirrus (al concretarse la suscripción).<br><br>Para clientes que ya contrataron Cirrus previo al ciclo 2026: deben contactar a soporte y levantar un ticket para ejecutar la migración.</div>
+    </div>
+
+    <hr class="divider">
+    <p class="section-label">¿Se puede elegir qué empresas migrar?</p>
+    <div class="card">
+      <div class="card-sub">De forma automática no — se migran todas las empresas asociadas. Sin embargo, de forma excepcional y manual se puede seleccionar. Si se repite este caso con frecuencia, se incluirá como parte del proceso estándar.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 3 · DIFERENCIAS ══════════════ -->
+  <div id="diferencias" class="section">
+    <p class="sec-title">Legado vs. Cirrus — diferencias clave</p>
+    <p class="sec-sub">Usa esta tabla en pantalla compartida. Enfócate en las filas más relevantes para el perfil del cliente.</p>
+
+    <div style="overflow-x:auto; border-radius:var(--radius); box-shadow:var(--shadow-md);">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th style="width:50%">🔴 Legado (sistema verde — se da de baja)</th>
+          <th style="width:50%">🟢 Cirrus (sistema azul — nueva plataforma)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-legado">Integración solo con FE</td>
+          <td class="td-cirrus">Integración FA + FE + SII (ventas, compras y honorarios automáticos)</td>
+        </tr>
+        <tr>
+          <td class="td-legado">Integración con RE cargando archivos manualmente</td>
+          <td class="td-cirrus">Integración con RE sin carga de archivos — flujo directo</td>
+        </tr>
+        <tr>
+          <td class="td-legado">Para rebajar factura con NC hay que crear un asiento manualmente</td>
+          <td class="td-cirrus">Ingresas la Nota de Crédito y rebaja automáticamente</td>
+        </tr>
+        <tr>
+          <td class="td-legado">Solo DDJJ 1879</td>
+          <td class="td-cirrus">DDJJ 1835 · 1837 · 1847 · 1879 · 1926</td>
+        </tr>
+        <tr>
+          <td class="td-legado">Conciliación manual — debe coincidir fecha, monto, N° doc y código bancario</td>
+          <td class="td-cirrus">Solo debe coincidir la fecha → conciliación automática</td>
+        </tr>
+        <tr>
+          <td class="td-legado">Sin reportes navegables</td>
+          <td class="td-cirrus">Libros Contables y EERR navegables hasta el asiento contable</td>
+        </tr>
+        <tr>
+          <td class="td-legado">Libros y reportes no filtrables por CC ni sucursales</td>
+          <td class="td-cirrus">Libros, EERR y Reportes filtrables por centros de costos y sucursales</td>
+        </tr>
+        <tr>
+          <td class="td-legado">Sin reportes de contabilidad simplificada</td>
+          <td class="td-cirrus">Libro de Caja y Libro de Ingresos/Egresos (Pro-Pyme Transparente)</td>
+        </tr>
+        <tr>
+          <td class="td-legado">Sin carga masiva de Honorarios</td>
+          <td class="td-cirrus">Carga masiva de Honorarios disponible</td>
+        </tr>
+        <tr>
+          <td class="td-legado">No se ve qué usuario modificó un asiento o centralización</td>
+          <td class="td-cirrus">Muestra última modificación por usuario en centralización y asientos</td>
+        </tr>
+        <tr>
+          <td class="td-legado">Atributo CC y Sucursal solo para cuentas de resultado</td>
+          <td class="td-cirrus">Atributo CC y Sucursal disponible para todas las cuentas</td>
+        </tr>
+        <tr>
+          <td class="td-legado">Sin cuentas predefinidas con atributos</td>
+          <td class="td-cirrus">Cuentas predefinidas con atributos AUX · BAN · HON</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="info-box" style="margin-top:16px">
+      <div class="info-label">⭐ Próximas funcionalidades solo en Cirrus</div>
+      <div class="info-text"><strong>Conciliación Bancaria como Motor Contable</strong> (feb'26, con pago adicional): genera contabilidad directamente desde la cartola bancaria. <strong>Legado no recibirá ninguna de estas mejoras.</strong> El cliente que se quede en Legado se queda definitivamente fuera del roadmap — y con sistema apagado a partir del 1° de enero 2028.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 4 · OBJECIONES ══════════════ -->
+  <div id="objeciones" class="section">
+    <p class="sec-title">Manejo de objeciones</p>
+    <p class="sec-sub">Las 6 objeciones reales del Playbook, reforzadas con las fechas oficiales del cronograma de apagado. Haz clic para ver la respuesta.</p>
+
+    <!-- Timeline de referencia rápida -->
+    <div class="fechas-grid">
+      <div class="fecha-card fase1">
+        <div class="fecha-card-periodo">🟢 Ene 2026 – Jun 2027</div>
+        <div class="fecha-card-title">Funcionamiento normal</div>
+        <div class="fecha-card-desc">Acceso completo, soporte activo y generación de DDJJ para O/R 2027.</div>
+      </div>
+      <div class="fecha-card fase2">
+        <div class="fecha-card-periodo">🟡 Jul 2027 – Dic 2027</div>
+        <div class="fecha-card-title">Solo lectura</div>
+        <div class="fecha-card-desc">Solo se puede consultar. No se puede cargar información ni generar DDJJ.</div>
+      </div>
+      <div class="fecha-card fase3">
+        <div class="fecha-card-periodo">🔴 1 Ene 2028 en adelante</div>
+        <div class="fecha-card-title">Apagado definitivo</div>
+        <div class="fecha-card-desc">Sistema inhabilitado. Sin acceso ni consulta. Sin excepciones.</div>
+      </div>
+    </div>
+
+    <div class="obj-item">
+      <div class="obj-q" onclick="toggleObj(this)">
+        <span>😰 "Migrar es muy complejo / me va a tomar tiempo"</span>
+        <span class="obj-chev">▶</span>
+      </div>
+      <div class="obj-a">
+        <div class="tag-row" style="margin-bottom:10px">
+          <span class="badge b-coral">Objeción más frecuente</span>
+          <span class="badge b-gray">Contador / estudio contable</span>
+        </div>
+        <div class="arg-block" style="margin-bottom:10px">
+          <div class="arg-label">Respuesta</div>
+          <div class="arg-text">"Justamente ese era el problema antes. Hoy la migración es automática y Nubox se encarga de todo. No hay archivos, ni planillas, ni procesos manuales para ti. Tú solo eliges cuándo quieres hacer el cambio."</div>
+        </div>
+        <div class="arg-block teal">
+          <div class="arg-label">Refuerzo con fechas oficiales</div>
+          <div class="arg-text">Migrar hoy = a tu ritmo, con tiempo de adaptación y Legado en paralelo hasta 6 meses.<br>Esperar a julio 2027 = migrar bajo presión, cuando Legado ya no acepta carga de información. Si esperas a diciembre 2027, no habrá tiempo de adaptación. La migración más cómoda es la de hoy.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="obj-item">
+      <div class="obj-q" onclick="toggleObj(this)">
+        <span>😨 "Tengo miedo de perder información"</span>
+        <span class="obj-chev">▶</span>
+      </div>
+      <div class="obj-a">
+        <div class="tag-row" style="margin-bottom:10px">
+          <span class="badge b-amber">Miedo al riesgo</span>
+          <span class="badge b-gray">Clientes con historial largo</span>
+        </div>
+        <div class="arg-block" style="margin-bottom:10px">
+          <div class="arg-label">Respuesta</div>
+          <div class="arg-text">"No hay riesgo. Tu Contabilidad Legado sigue completamente operativa — podrás ver y revisar todo en paralelo hasta 6 meses desde que contratas Cirrus. No desaparece nada."</div>
+        </div>
+        <div class="arg-block green">
+          <div class="arg-label">Punto técnico a mencionar</div>
+          <div class="arg-text">Los DTEs y pagos históricos no se migran como documentos, pero su impacto contable sí viaja completo como asientos contables. Los saldos y libros quedan cuadrados desde el día uno. Y si necesitas los datos anteriores a 2020, se puede pedir respaldo de forma excepcional.</div>
+        </div>
+        <div class="arg-block amber">
+          <div class="arg-label">El riesgo real está en esperar</div>
+          <div class="arg-text">El riesgo real no es migrar — es quedarse en Legado hasta enero 2028 sin haberlo respaldado. Desde el 1° de enero 2028 no hay acceso ni consulta. Migrar ahora es lo que protege la información.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="obj-item">
+      <div class="obj-q" onclick="toggleObj(this)">
+        <span>🛋️ "Prefiero quedarme como estoy, Legado me funciona"</span>
+        <span class="obj-chev">▶</span>
+      </div>
+      <div class="obj-a">
+        <div class="tag-row" style="margin-bottom:10px">
+          <span class="badge b-gray">Zona de confort</span>
+          <span class="badge b-amber">Alta resistencia al cambio</span>
+        </div>
+        <div class="arg-block" style="margin-bottom:10px">
+          <div class="arg-label">Respuesta</div>
+          <div class="arg-text">"Totalmente válido, si te funciona eso es bueno. Lo que sí es importante que sepas es que Legado no va a recibir nuevas funcionalidades y tiene fecha de término. A partir de julio 2027 solo vas a poder leer — no cargar. Y en enero 2028 se apaga definitivamente."</div>
+        </div>
+        <div class="arg-block coral">
+          <div class="arg-label">La pregunta que cierra</div>
+          <div class="arg-text">"¿Preferiría migrar con calma en las próximas semanas, o esperar a julio 2027 cuando ya no va a poder ingresar información en Legado y va a tener que hacerlo de todas formas bajo presión?"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="obj-item">
+      <div class="obj-q" onclick="toggleObj(this)">
+        <span>📆 "No es buen momento, estamos cerrando mes / año"</span>
+        <span class="obj-chev">▶</span>
+      </div>
+      <div class="obj-a">
+        <div class="tag-row" style="margin-bottom:10px">
+          <span class="badge b-blue">Timing</span>
+          <span class="badge b-gray">Frecuente en dic–ene</span>
+        </div>
+        <div class="arg-block" style="margin-bottom:10px">
+          <div class="arg-label">Respuesta</div>
+          <div class="arg-text">"Perfecto, tú eliges el momento. Muchos clientes eligen migrar al cierre de año para comenzar el ejercicio directamente en Cirrus desde el día uno — es la transición más limpia. ¿Cuándo cerrarías enero?"</div>
+        </div>
+        <div class="arg-block teal">
+          <div class="arg-label">Transformar el "mal momento" en argumento</div>
+          <div class="arg-text">El cierre de año es la fecha de migración más natural. Pero si no es ahora, lo importante es comprometer una fecha. No es necesario que sea esta semana — pero sí definir un compromiso: "¿Lo agendamos para la segunda semana de enero entonces?"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="obj-item">
+      <div class="obj-q" onclick="toggleObj(this)">
+        <span>💰 "No quiero pagar antes de ver la migración"</span>
+        <span class="obj-chev">▶</span>
+      </div>
+      <div class="obj-a">
+        <div class="tag-row" style="margin-bottom:10px">
+          <span class="badge b-amber">Riesgo percibido</span>
+          <span class="badge b-gray">Clientes nuevos en Cirrus</span>
+        </div>
+        <div class="arg-block" style="margin-bottom:10px">
+          <div class="arg-label">Respuesta</div>
+          <div class="arg-text">"Lo entiendo completamente. Por eso la migración está diseñada como migración lite — solo se mueve la base contable esencial, sin tocar tu operación diaria. Y tu Contabilidad Legado sigue completamente operativa en paralelo. No hay riesgo de quedarte sin información ni sin trabajar."</div>
+        </div>
+        <div class="arg-block green">
+          <div class="arg-label">Oferta preferente — mencionarla aquí</div>
+          <div class="arg-text">Recordar que el cliente recibió comunicación sobre <strong>condiciones comerciales exclusivas con descuentos especiales</strong> para clientes actuales de Legado. Esta oferta está ajustada a su configuración actual de usuarios y sujetos contables activos. Es la mejor condición disponible.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="obj-item">
+      <div class="obj-q" onclick="toggleObj(this)">
+        <span>🤔 "¿Qué gano realmente con el cambio?"</span>
+        <span class="obj-chev">▶</span>
+      </div>
+      <div class="obj-a">
+        <div class="tag-row" style="margin-bottom:10px">
+          <span class="badge b-blue">Valor no visto</span>
+          <span class="badge b-gray">Clientes funcionales en Legado</span>
+        </div>
+        <div class="arg-block" style="margin-bottom:10px">
+          <div class="arg-label">Respuesta</div>
+          <div class="arg-text">"Principalmente tres cosas: primero, ahorro de tiempo con la integración directa del SII — ventas, compras y honorarios entran solos. Segundo, reportes navegables y filtrables por centro de costos. Tercero, más DDJJ y acceso garantizado a todas las mejoras futuras. En resumen: trabajas menos, tienes más visibilidad y dejas de depender de un sistema sin futuro."</div>
+        </div>
+        <div class="arg-block accent">
+          <div class="arg-label">Adaptar por perfil</div>
+          <div class="arg-text">
+            <strong>Estudio contable con muchos clientes:</strong> énfasis en automatización y ahorro de horas.<br>
+            <strong>Contador con clientes Pro-Pyme:</strong> énfasis en libros simplificados y nuevas DDJJ.<br>
+            <strong>Empresa con varias sucursales:</strong> énfasis en filtros por CC y libros navegables.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <strong>Táctica de urgencia con fechas reales:</strong> "El correo que te llegó de Nubox es claro: julio 2027 el sistema entra en modo solo lectura. Enero 2028 se apaga. Migrar hoy es migrar a tu ritmo, con descuentos, con acompañamiento y con Legado en paralelo. Esperar es migrar bajo presión y sin las mejores condiciones."
+    </div>
+  </div>
+
+  <!-- ══════════════ 5 · FAQ ══════════════ -->
+  <div id="faq" class="section">
+    <p class="sec-title">Preguntas frecuentes del cliente</p>
+    <p class="sec-sub">11 preguntas reales del Q&amp;E oficial. Úsalas antes de la llamada para prepararte, o durante si el cliente pregunta. Haz clic para ver la respuesta completa.</p>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span style="display:flex;align-items:flex-start;gap:8px"><span class="faq-tag cliente">Cliente</span>¿Qué información NO se transfiere automáticamente al migrar a Cirrus?</span>
+        <span class="faq-chev">▶</span>
+      </div>
+      <div class="faq-a">
+        No se migran los siguientes registros operativos:<br><br>
+        <strong>❌ Documentos tributarios (DTEs históricos)</strong><br>
+        <strong>❌ Registros de pagos y recaudaciones</strong><br>
+        <strong>❌ Historial de conciliaciones bancarias</strong><br><br>
+        <div class="info-box green" style="margin-top:8px">
+          <div class="info-label">💡 Lo importante</div>
+          <div class="info-text">Aunque estos registros no se migran, su <strong>impacto contable sí viaja completo</strong>. Quedan representados como comprobantes contables (asientos), asegurando que los saldos y libros sean consistentes desde el día uno.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span style="display:flex;align-items:flex-start;gap:8px"><span class="faq-tag cliente">Cliente</span>¿Cómo puedo ver mi información histórica de Compras y Ventas en Cirrus?</span>
+        <span class="faq-chev">▶</span>
+      </div>
+      <div class="faq-a">
+        Tienes tres opciones:<br><br>
+        <strong>1. Integraciones FA/SII</strong> — Trae los movimientos para consulta visual.<br>
+        <div class="info-box coral" style="margin: 8px 0">
+          <div class="info-label">⚠️ Atención importante</div>
+          <div class="info-text">Estos documentos traídos vía integración <strong>NO deben centralizarse</strong>. Sus asientos ya fueron migrados desde Legado — centralizarlos nuevamente crea duplicidad y descuadra la contabilidad.</div>
+        </div>
+        <strong>2. Cargas masivas</strong> — Puedes adaptar documentos de Legado y subirlos solo con fines de respaldo.<br><br>
+        <strong>3. Consultar en Legado</strong> — Acceso activo mientras esté habilitado (hasta 6 meses desde la contratación de Cirrus).
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span style="display:flex;align-items:flex-start;gap:8px"><span class="faq-tag cliente">Cliente</span>¿Qué pasa con el Estado de Cuenta de mis clientes y proveedores?</span>
+        <span class="faq-chev">▶</span>
+      </div>
+      <div class="faq-a">
+        Se visualiza correctamente. El Estado de Cuenta en Cirrus se construye a partir de los comprobantes contables (asientos), y como esos sí forman parte de la migración, la integridad de las cuentas por cobrar y pagar se mantiene sin ningún problema.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span style="display:flex;align-items:flex-start;gap:8px"><span class="faq-tag cliente">Cliente</span>¿Aparecerán deudas antiguas como pendientes en Pagos y Recaudaciones?</span>
+        <span class="faq-chev">▶</span>
+      </div>
+      <div class="faq-a">
+        No. Los movimientos históricos ya están asociados a comprobantes de ingreso o egreso migrados como asientos. Cirrus los reconoce como operaciones contablemente ejecutadas — no aparecen como pendientes ni como nuevos.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span style="display:flex;align-items:flex-start;gap:8px"><span class="faq-tag cliente">Cliente</span>¿Puedo consultar los datos como estaban antes de migrar?</span>
+        <span class="faq-chev">▶</span>
+      </div>
+      <div class="faq-a">
+        Sí. El cliente mantiene acceso a Contabilidad Legado en <strong>modo consulta</strong> por el período que indique el ejecutivo, con un tope máximo de <strong>6 meses</strong> desde la contratación de Cirrus.
+        <div class="info-box" style="margin-top:8px">
+          <div class="info-label">⚠️ Aclararlo bien</div>
+          <div class="info-text">Este acceso es en modo consulta solamente — no se puede cargar información nueva en Legado durante este período.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span style="display:flex;align-items:flex-start;gap:8px"><span class="faq-tag tecnico">Técnico</span>¿Quién hace la migración y cuándo ocurre?</span>
+        <span class="faq-chev">▶</span>
+      </div>
+      <div class="faq-a">
+        <strong>Nubox realiza la migración automáticamente</strong> al crear el producto de Contabilidad Cirrus (al concretarse la suscripción).<br><br>
+        Para clientes que ya contrataron Cirrus antes del ciclo 2026: deben contactar a soporte y levantar un ticket para ejecutar la migración.<br><br>
+        <strong>Contacto para migración:</strong> migracion@nubox.com
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span style="display:flex;align-items:flex-start;gap:8px"><span class="faq-tag tecnico">Técnico</span>¿Los comprobantes con cuentas auxiliares se traspasan con el detalle completo?</span>
+        <span class="faq-chev">▶</span>
+      </div>
+      <div class="faq-a">
+        Sí. Se traspasa <strong>toda la información del comprobante contable</strong>, incluyendo el detalle completo de cuentas auxiliares.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span style="display:flex;align-items:flex-start;gap:8px"><span class="faq-tag tecnico">Técnico</span>¿Se puede elegir qué empresas migrar?</span>
+        <span class="faq-chev">▶</span>
+      </div>
+      <div class="faq-a">
+        De forma automática no — se migran todas las empresas. Sin embargo, de forma excepcional y manual se puede seleccionar qué empresas incluir. Si este caso se repite con frecuencia, se incorporará como parte del proceso estándar.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span style="display:flex;align-items:flex-start;gap:8px"><span class="faq-tag tecnico">Técnico</span>¿Se puede pedir respaldo de información anterior a 2020?</span>
+        <span class="faq-chev">▶</span>
+      </div>
+      <div class="faq-a">
+        Sí, se puede pedir respaldo de los años anteriores a 2020. De forma excepcional también se podría migrar información previa al 2020, aunque no está incluido en el proceso estándar. Recomendamos que el cliente solicite este respaldo <strong>antes del cierre de Legado</strong>.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span style="display:flex;align-items:flex-start;gap:8px"><span class="faq-tag comercial">Comercial</span>¿Qué pasa con los usuarios adicionales que tengo contratados en Legado?</span>
+        <span class="faq-chev">▶</span>
+      </div>
+      <div class="faq-a">
+        Las suscripciones de usuarios adicionales deben pasar a nuevas suscripciones de usuarios Cirrus. Las suscripciones de Legado pasan a <strong>costo $0</strong> — es decir, no se paga doble durante la transición.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span style="display:flex;align-items:flex-start;gap:8px"><span class="faq-tag comercial">Comercial</span>Di de baja mi suscripción de Legado. ¿Puedo volver y migrar mi información?</span>
+        <span class="faq-chev">▶</span>
+      </div>
+      <div class="faq-a">
+        Sí. No se evalúa el estado de la suscripción de origen — el cliente puede migrar a Cirrus con las mismas condiciones y restricciones que aplican al resto de las migraciones, independientemente de si su suscripción de Legado estaba activa o dada de baja.
+      </div>
+    </div>
+
+    <div class="info-box blue" style="margin-top: 16px">
+      <div class="info-label">📧 Contacto oficial de migraciones</div>
+      <div class="info-text">Para gestionar migraciones o resolver dudas técnicas del proceso: <strong>migracion@nubox.com</strong></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 6 · MENSAJES ══════════════ -->
+  <div id="mensajes" class="section">
+    <p class="sec-title">Scripts y mensajes de apoyo</p>
+    <p class="sec-sub">Templates listos para usar en llamada, WhatsApp o email. Selecciona el momento y copia directamente.</p>
+
+    <div class="msg-tabs">
+      <button class="msg-tab active" onclick="showMsgTab('wa', this)">💬 WhatsApp</button>
+      <button class="msg-tab" onclick="showMsgTab('email', this)">✉️ Email</button>
+      <button class="msg-tab" onclick="showMsgTab('llamada', this)">📞 Apertura en llamada</button>
+    </div>
+
+    <!-- WHATSAPP -->
+    <div id="tab-wa" class="msg-tab-content" style="display:block">
+      <div class="msg-selector">
+        <button class="msg-pill active" onclick="showMsg('wa1', this, 'wa')">1° contacto post-correo</button>
+        <button class="msg-pill" onclick="showMsg('wa2', this, 'wa')">Seguimiento post-llamada</button>
+        <button class="msg-pill" onclick="showMsg('wa3', this, 'wa')">Urgencia fechas</button>
+        <button class="msg-pill" onclick="showMsg('wa4', this, 'wa')">Reactivación</button>
+        <button class="msg-pill" onclick="showMsg('wa5', this, 'wa')">Confirmación de migración</button>
+      </div>
+
+      <div id="wa1" class="msg-box active">
+        <div class="msg-header">
+          <span class="msg-title">WhatsApp — 1° contacto post-correo oficial</span>
+          <button class="copy-btn" onclick="copyMsg('wa1-content', this)"><span>📋</span> Copiar</button>
+        </div>
+        <div id="wa1-content" class="msg-content">Hola [Nombre], ¿cómo estás? 👋
+
+Te escribo de Nubox. Hace unos días te llegó un correo oficial sobre el cronograma de cierre de Contabilidad Legado (el sistema verde).
+
+Quería comunicarme contigo para acompañarte en el proceso de migración a Cirrus (el sistema azul) y que lo hagamos con calma y en las mejores condiciones.
+
+¿Tienes unos minutos esta semana para conversarlo?</div>
+      </div>
+
+      <div id="wa2" class="msg-box">
+        <div class="msg-header">
+          <span class="msg-title">WhatsApp — Seguimiento post-llamada</span>
+          <button class="copy-btn" onclick="copyMsg('wa2-content', this)"><span>📋</span> Copiar</button>
+        </div>
+        <div id="wa2-content" class="msg-content">Hola [Nombre] 👋 Gracias por tu tiempo hoy.
+
+Como te comenté, lo que se migra automáticamente es:
+✅ Plan de cuentas y configuración contable
+✅ Clientes, proveedores y centros de costos
+✅ Asientos contables desde 2020
+✅ Usuarios adicionales (a costo $0 en Legado)
+
+Y mientras te adaptas, tienes acceso a Legado en consulta hasta 6 meses.
+
+¿Quedaste con alguna duda? Te respondo aquí mismo.</div>
+      </div>
+
+      <div id="wa3" class="msg-box">
+        <div class="msg-header">
+          <span class="msg-title">WhatsApp — Urgencia con fechas oficiales</span>
+          <button class="copy-btn" onclick="copyMsg('wa3-content', this)"><span>📋</span> Copiar</button>
+        </div>
+        <div id="wa3-content" class="msg-content">Hola [Nombre] 😊 ¿Cómo va todo?
+
+Te escribo porque quería recordarte las fechas del cronograma oficial de Legado:
+
+🟢 Hasta jun 2027 → funciona normal
+🟡 Jul–Dic 2027 → solo lectura, no se puede cargar info
+🔴 Ene 2028 → apagado definitivo sin acceso
+
+Migrar ahora significa hacerlo a tu ritmo, con las mejores condiciones comerciales y con Legado en paralelo. Esperar a 2027 significa migrar bajo presión.
+
+¿Coordinamos esta semana? 🙌</div>
+      </div>
+
+      <div id="wa4" class="msg-box">
+        <div class="msg-header">
+          <span class="msg-title">WhatsApp — Reactivación</span>
+          <button class="copy-btn" onclick="copyMsg('wa4-content', this)"><span>📋</span> Copiar</button>
+        </div>
+        <div id="wa4-content" class="msg-content">Hola [Nombre] 👋 ¿Cómo estás?
+
+Hace un tiempo conversamos sobre migrar tu Contabilidad de Legado a Cirrus. Quería retomar la conversación.
+
+Solo para recordarte que el sistema entra en modo solo lectura en julio 2027 — y ya falta menos de lo que parece. Migrar ahora es la opción con más calma y con descuentos especiales.
+
+¿Tienes 15 minutos esta semana? 😊</div>
+      </div>
+
+      <div id="wa5" class="msg-box">
+        <div class="msg-header">
+          <span class="msg-title">WhatsApp — Confirmación de migración</span>
+          <button class="copy-btn" onclick="copyMsg('wa5-content', this)"><span>📋</span> Copiar</button>
+        </div>
+        <div id="wa5-content" class="msg-content">Hola [Nombre] 🎉 ¡Todo listo para la migración!
+
+📅 Fecha de migración: [fecha acordada]
+✅ Se migra: plan de cuentas · sujetos · clientes/proveedores · CC · asientos desde 2020
+👁️ Acceso a Legado en consulta: hasta 6 meses desde hoy
+📧 Contacto migraciones: migracion@nubox.com
+
+Si tienes cualquier duda antes de la fecha, escríbeme aquí o al correo de migraciones. ¡Nos vemos el [fecha]! 🚀</div>
+      </div>
+    </div>
+
+    <!-- EMAIL -->
+    <div id="tab-email" class="msg-tab-content" style="display:none">
+      <div class="msg-selector">
+        <button class="msg-pill active" onclick="showMsg('em1', this, 'email')">Propuesta formal</button>
+        <button class="msg-pill" onclick="showMsg('em2', this, 'email')">Post-reunión con resumen</button>
+        <button class="msg-pill" onclick="showMsg('em3', this, 'email')">Urgencia fechas oficiales</button>
+        <button class="msg-pill" onclick="showMsg('em4', this, 'email')">Reactivación</button>
+        <button class="msg-pill" onclick="showMsg('em5', this, 'email')">Confirmación de contratación</button>
+      </div>
+
+      <div id="em1" class="msg-box active">
+        <div class="msg-header">
+          <span class="msg-title">Email — Propuesta formal de migración</span>
+          <button class="copy-btn" onclick="copyMsg('em1-content', this)"><span>📋</span> Copiar</button>
+        </div>
+        <div id="em1-content" class="msg-content">Asunto: Migración Contabilidad Legado → Cirrus — [Nombre empresa]
+
+Hola [Nombre],
+
+Como conversamos, te envío el resumen de la propuesta para migrar tu Contabilidad de Legado a Cirrus.
+
+**Cronograma oficial de cierre de Legado:**
+🟢 Ene 2026 – Jun 2027: Funcionamiento normal con soporte completo
+🟡 Jul – Dic 2027: Solo lectura — sin carga de información ni generación de DDJJ
+🔴 1 Ene 2028: Apagado definitivo sin acceso
+
+**¿Qué se migra automáticamente?**
+- Plan de cuentas, sujetos contables y configuración
+- Clientes, proveedores, centros de costos y sucursales
+- Historial de asientos contables desde 2020
+
+**¿Qué NO se migra?**
+- Documentos tributarios históricos (DTEs)
+- Historial de conciliaciones bancarias
+→ Su impacto contable sí viaja completo como asientos.
+
+**Acceso en paralelo:** Legado disponible en modo consulta hasta 6 meses.
+
+**Propuesta comercial:** Como cliente actual de Legado tienes acceso a condiciones preferenciales con descuento especial.
+
+**Próximos pasos:** ¿Coordinamos la migración para [fecha propuesta]?
+
+Quedo disponible para cualquier consulta.
+
+Saludos,
+[Nombre ejecutivo]
+[Cargo] · Nubox</div>
+      </div>
+
+      <div id="em2" class="msg-box">
+        <div class="msg-header">
+          <span class="msg-title">Email — Post-reunión con resumen</span>
+          <button class="copy-btn" onclick="copyMsg('em2-content', this)"><span>📋</span> Copiar</button>
+        </div>
+        <div id="em2-content" class="msg-content">Asunto: Resumen de nuestra reunión — Migración a Cirrus
+
+Hola [Nombre],
+
+Gracias por el tiempo de hoy. Te resumo lo que vimos:
+
+✅ La migración es automática — Nubox se encarga de todo
+✅ El historial contable desde 2020 viaja completo como asientos
+✅ Legado sigue disponible en modo consulta hasta 6 meses
+✅ Usuarios adicionales pasan a Cirrus a costo $0 en Legado
+✅ La operación diaria no se interrumpe durante la migración
+
+**Lo que ganás con Cirrus:**
+- Integración directa con SII: ventas, compras y honorarios sin digitación
+- Reportes navegables hasta el asiento contable
+- Filtros por centros de costos y sucursales
+- Más DDJJ: 1835, 1837, 1847, 1879, 1926
+- Libros para régimen Pro-Pyme Transparente
+
+**Próximo paso:** [acción acordada]
+
+Saludos,
+[Nombre ejecutivo]</div>
+      </div>
+
+      <div id="em3" class="msg-box">
+        <div class="msg-header">
+          <span class="msg-title">Email — Urgencia con fechas oficiales</span>
+          <button class="copy-btn" onclick="copyMsg('em3-content', this)"><span>📋</span> Copiar</button>
+        </div>
+        <div id="em3-content" class="msg-content">Asunto: Fechas clave Legado → Cirrus — te recomiendo no esperar
+
+Hola [Nombre],
+
+Te escribo en relación al correo que te llegó de Nubox sobre el cronograma de cierre de Contabilidad Legado (sistema verde).
+
+Las fechas claves son estas:
+
+🟢 Hasta junio 2027 → funciona con normalidad
+🟡 Julio a diciembre 2027 → modo solo lectura (no se puede cargar información ni hacer DDJJ)
+🔴 1° de enero 2028 → apagado definitivo sin posibilidad de consulta
+
+Mi recomendación es no esperar hasta 2027. Migrar ahora significa:
+
+→ Tú eliges la fecha, sin apuro
+→ Tienes acceso a Legado en paralelo por hasta 6 meses
+→ Accedes a condiciones comerciales preferenciales
+→ Empiezas a aprovechar Cirrus desde hoy
+
+¿Coordinamos una llamada de 20 minutos esta semana?
+
+Saludos,
+[Nombre ejecutivo]
+[Cargo] · Nubox</div>
+      </div>
+
+      <div id="em4" class="msg-box">
+        <div class="msg-header">
+          <span class="msg-title">Email — Reactivación</span>
+          <button class="copy-btn" onclick="copyMsg('em4-content', this)"><span>📋</span> Copiar</button>
+        </div>
+        <div id="em4-content" class="msg-content">Asunto: Retomamos la migración a Cirrus — [Nombre empresa]
+
+Hola [Nombre],
+
+Espero que estés bien. Hace un tiempo habíamos conversado sobre migrar tu Contabilidad de Legado a Cirrus.
+
+Solo quería recordarte que el cronograma de cierre de Legado sigue vigente: en julio 2027 el sistema pasa a modo solo lectura y en enero 2028 se apaga definitivamente.
+
+Migrar ahora — antes de esa fecha — es la opción con más calma y con las mejores condiciones comerciales disponibles para clientes actuales.
+
+¿Tienes 15 minutos esta semana para retomarlo?
+
+Saludos,
+[Nombre ejecutivo]</div>
+      </div>
+
+      <div id="em5" class="msg-box">
+        <div class="msg-header">
+          <span class="msg-title">Email — Confirmación de contratación</span>
+          <button class="copy-btn" onclick="copyMsg('em5-content', this)"><span>📋</span> Copiar</button>
+        </div>
+        <div id="em5-content" class="msg-content">Asunto: ¡Todo listo! Confirmación de migración a Cirrus — [Nombre empresa]
+
+Hola [Nombre],
+
+¡Bienvenido/a a Cirrus! 🎉 Todo está confirmado para tu migración.
+
+**Resumen:**
+📅 Fecha de migración: [fecha]
+✅ Se migra: Plan de cuentas · Sujetos · Clientes/Proveedores · CC · Asientos desde 2020
+👁️ Acceso a Legado en consulta: hasta [fecha máx. 6 meses]
+📧 Dudas de migración: migracion@nubox.com
+
+**Próximos pasos:**
+1. El equipo de onboarding se contactará en las próximas [X horas/días]
+2. Recibirás acceso a Cirrus el día de la migración
+3. Ante cualquier duda, escríbeme directamente o a migracion@nubox.com
+
+¡Gracias por dar el paso! Nos vemos el [fecha].
+
+Saludos,
+[Nombre ejecutivo]
+[Cargo] · Nubox</div>
+      </div>
+    </div>
+
+    <!-- LLAMADA -->
+    <div id="tab-llamada" class="msg-tab-content" style="display:none">
+      <div class="msg-selector">
+        <button class="msg-pill active" onclick="showMsg('ll1', this, 'llamada')">Apertura post-correo</button>
+        <button class="msg-pill" onclick="showMsg('ll2', this, 'llamada')">Discovery rápido</button>
+        <button class="msg-pill" onclick="showMsg('ll3', this, 'llamada')">Pitch Cirrus 2 min</button>
+        <button class="msg-pill" onclick="showMsg('ll4', this, 'llamada')">Cierre de llamada</button>
+        <button class="msg-pill" onclick="showMsg('ll5', this, 'llamada')">"No es el momento"</button>
+      </div>
+
+      <div id="ll1" class="msg-box active">
+        <div class="msg-header">
+          <span class="msg-title">Apertura — llamada post-correo oficial</span>
+          <button class="copy-btn" onclick="copyMsg('ll1-content', this)"><span>📋</span> Copiar</button>
+        </div>
+        <div id="ll1-content" class="msg-content">Hola [Nombre], ¿cómo estás? Habla [tu nombre] de Nubox.
+
+Te llamo porque hace unos días te llegó una comunicación oficial nuestra sobre el cronograma de cierre de Contabilidad Legado — el sistema verde que estás usando hoy.
+
+Quería comunicarme contigo para que hagamos la transición a Cirrus de forma ordenada, con tiempo y en las mejores condiciones. La idea no es apurarte, sino acompañarte en el proceso.
+
+¿Leíste el correo? ¿Tienes unos 10 minutos para que te cuente cómo funciona la migración?
+
+[Si dice que sí → pasar a Discovery]
+[Si no recuerda el correo → "Te lo resumo: Legado tiene fecha de cierre el 31 de diciembre de 2027. Desde julio 2027 ya no vas a poder cargar información. Quería hablar contigo antes de esa fecha para que lo hagamos con calma."]</div>
+      </div>
+
+      <div id="ll2" class="msg-box">
+        <div class="msg-header">
+          <span class="msg-title">Discovery rápido — preguntas clave</span>
+          <button class="copy-btn" onclick="copyMsg('ll2-content', this)"><span>📋</span> Copiar</button>
+        </div>
+        <div id="ll2-content" class="msg-content">Antes de contarte cómo funciona Cirrus, déjame hacerte un par de preguntas rápidas:
+
+1. ¿Cuántos DTEs aproximados procesas al mes en Legado?
+   → Medir el dolor de carga manual y proyectar ahorro de tiempo en Cirrus
+
+2. ¿Tienes clientes en régimen Pro-Pyme Transparente?
+   → Legado no tiene los libros simplificados que necesitan (Libro de Caja, Ingresos/Egresos)
+
+3. ¿Manejas varias sucursales o centros de costos?
+   → Resaltar los filtros y reportes navegables de Cirrus
+
+4. ¿Recibiste el correo que te enviamos sobre el cronograma de Legado?
+   → Confirmar que está al tanto de las fechas — si no, explicar
+
+[Escuchar respuestas → adaptar el argumento según el dolor más relevante]</div>
+      </div>
+
+      <div id="ll3" class="msg-box">
+        <div class="msg-header">
+          <span class="msg-title">Pitch Cirrus — 2 minutos</span>
+          <button class="copy-btn" onclick="copyMsg('ll3-content', this)"><span>📋</span> Copiar</button>
+        </div>
+        <div id="ll3-content" class="msg-content">Te cuento en qué cambia Cirrus respecto a Legado.
+
+Primero, la integración con el SII: en Cirrus tus ventas, compras y honorarios entran directamente desde el SII y desde FA. Sin digitación, sin archivos, sin reprocesos.
+
+Segundo, los reportes: los libros contables y estados de resultados son navegables — puedes hacer clic en cualquier número y te lleva al asiento. Todo filtrable por centro de costos o sucursal.
+
+Y tercero, si tienes clientes en Pro-Pyme, Cirrus tiene el Libro de Caja y el Libro de Ingresos/Egresos para contabilidad simplificada. Legado no los tiene ni los va a tener.
+
+Además, como ya sabes por el correo, Legado tiene fecha de cierre: modo solo lectura desde julio 2027 y apagado definitivo en enero 2028. Migrar hoy es hacerlo a tu ritmo y con condiciones preferenciales.
+
+¿Alguno de estos puntos te resuena especialmente?</div>
+      </div>
+
+      <div id="ll4" class="msg-box">
+        <div class="msg-header">
+          <span class="msg-title">Cierre de llamada — comprometer siguiente paso</span>
+          <button class="copy-btn" onclick="copyMsg('ll4-content', this)"><span>📋</span> Copiar</button>
+        </div>
+        <div id="ll4-content" class="msg-content">Bien, lo que te propongo es lo siguiente:
+
+Te envío hoy el resumen de lo que se migra y las condiciones comerciales preferenciales que tienes como cliente de Legado — así lo revisas tranquilo.
+
+Y coordinamos una llamada corta para la semana que viene — te muestro Cirrus en pantalla 15 minutos para que veas cómo quedan tus datos.
+
+¿Te parece bien el [día] a las [hora]?
+
+[Si acepta → confirmar por WhatsApp inmediatamente]
+[Si no cierra → "Sin problema. ¿Cuándo te acomoda mejor? Lo importante es que no esperemos hasta julio 2027 cuando ya no se puede cargar info en Legado."]</div>
+      </div>
+
+      <div id="ll5" class="msg-box">
+        <div class="msg-header">
+          <span class="msg-title">Script — "No es el momento"</span>
+          <button class="copy-btn" onclick="copyMsg('ll5-content', this)"><span>📋</span> Copiar</button>
+        </div>
+        <div id="ll5-content" class="msg-content">Te entiendo — estamos en cierre de [mes/año] y hay mucha carga.
+
+Lo que sí te puedo decir es que muchos contadores eligen exactamente este momento para hacer el cambio: empezar el ejercicio nuevo directamente en Cirrus desde el 1° de enero. Es la transición más limpia.
+
+Y la migración la hacemos nosotros — tú no tienes trabajo adicional. Solo defines la fecha.
+
+Ahora bien, si prefieres esperar, lo importante es que sepas que desde julio 2027 Legado ya no va a permitir cargar información. Eso está en el correo oficial que recibiste. Así que hay que moverse antes de esa fecha de todas formas.
+
+¿Lo coordinamos para después de [fecha de cierre que mencionó]? Así lo hacemos cuando tengas más calma.
+
+[Si insiste → "Perfecto, sin problema. ¿Cuándo sería un buen momento? ¿Enero, después del balance?"]</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showDriver(id, card) {
+  document.querySelectorAll('.driver-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.detail-panel').forEach(p => p.classList.remove('visible'));
+  card.classList.add('selected');
+  const panel = document.getElementById('panel-' + id);
+  if (panel) panel.classList.add('visible');
+}
+
+function toggleObj(el) {
+  const ans = el.nextElementSibling;
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.obj-q').forEach(q => q.classList.remove('open'));
+  document.querySelectorAll('.obj-a').forEach(a => a.classList.remove('open'));
+  if (!isOpen) { el.classList.add('open'); ans.classList.add('open'); }
+}
+
+function toggleFaq(el) {
+  const ans = el.nextElementSibling;
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('open'));
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  if (!isOpen) { el.classList.add('open'); ans.classList.add('open'); }
+}
+
+function showMsgTab(tab, btn) {
+  document.querySelectorAll('.msg-tab-content').forEach(t => t.style.display = 'none');
+  document.querySelectorAll('.msg-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).style.display = 'block';
+  btn.classList.add('active');
+}
+
+function showMsg(id, pill, group) {
+  const tabContent = document.getElementById('tab-' + group);
+  tabContent.querySelectorAll('.msg-box').forEach(b => b.classList.remove('active'));
+  tabContent.querySelectorAll('.msg-pill').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  pill.classList.add('active');
+}
+
+function copyMsg(id, btn) {
+  const content = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(content).then(() => {
+    btn.classList.add('copied');
+    btn.innerHTML = '<span>✓</span> Copiado';
+    setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = '<span>📋</span> Copiar'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
